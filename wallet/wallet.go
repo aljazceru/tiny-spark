@@ -294,7 +294,7 @@ func (w *Wallet) ReceiveSparkAddress(ctx context.Context) (*ReceivePaymentRespon
 func (w *Wallet) SendLightningInvoice(ctx context.Context, bolt11 string) (*PaymentResponse, error) {
 	// Prepare the payment first
 	prepareReq := breez_sdk_spark.PrepareSendPaymentRequest{
-		PaymentRequest: bolt11,
+		PaymentRequest: breez_sdk_spark.PaymentRequestInput{Input: bolt11},
 		Amount:         nil, // Let SDK determine amount from invoice
 	}
 
@@ -329,7 +329,7 @@ func (w *Wallet) SendBitcoinAddress(ctx context.Context, address string, amountS
 
 	// Prepare the payment
 	prepareReq := breez_sdk_spark.PrepareSendPaymentRequest{
-		PaymentRequest: address,
+		PaymentRequest: breez_sdk_spark.PaymentRequestInput{Input: address},
 		Amount:         &amount,
 	}
 
@@ -369,7 +369,7 @@ func (w *Wallet) SendSparkAddress(ctx context.Context, sparkAddress string, amou
 
 	// Prepare the payment
 	prepareReq := breez_sdk_spark.PrepareSendPaymentRequest{
-		PaymentRequest: sparkAddress,
+		PaymentRequest: breez_sdk_spark.PaymentRequestInput{Input: sparkAddress},
 		Amount:         &amount,
 	}
 
