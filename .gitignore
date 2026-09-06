@@ -1,3 +1,5 @@
 .env
 .tiny-spark-data/
 tiny-spark
+
+.planning/debug/
